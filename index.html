@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Snake - Arcade Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="background">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <main class="app">
+
+    <!-- HOME SCREEN -->
+    <section id="homeScreen" class="screen">
+      <div class="snake-logo">🐍</div>
+      <p class="eyebrow">CLASSIC ARCADE EXPERIENCE</p>
+      <h1>NEON <span>SNAKE</span></h1>
+      <p class="subtitle">Eat • Grow • Survive</p>
+
+      <div class="panel setup-panel">
+        <label for="playerName">PLAYER NAME</label>
+        <input id="playerName" type="text"
+               placeholder="Enter your name" maxlength="15">
+
+        <label for="difficulty">SELECT DIFFICULTY</label>
+        <select id="difficulty">
+          <option value="easy">Easy - Slow</option>
+          <option value="medium" selected>Medium - Normal</option>
+          <option value="hard">Hard - Fast</option>
+        </select>
+
+        <button id="startBtn" class="main-btn">START GAME ▶</button>
+
+        <div class="instructions">
+          <p>🎮 Use Arrow Keys or WASD to move</p>
+          <p>🍳 Eat food and grow longer</p>
+          <p>⚠️ Avoid walls and yourself</p>
+        </div>
+      </div>
+
+      <p class="footer">POWERED BY CLASSIC NOKIA GAMEPLAY</p>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="screen hidden">
+      <header class="topbar">
+        <button id="homeBtn" class="small-btn">← Home</button>
+        <div class="game-title">NEON SNAKE</div>
+        <button id="soundBtn" class="small-btn">🔊</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <small>PLAYER</small>
+          <strong id="displayName">Player</strong>
+        </div>
+        <div class="stat-card">
+          <small>SCORE</small>
+          <strong id="score">0</strong>
+        </div>
+        <div class="stat-card">
+          <small>BEST</small>
+          <strong id="bestScore">0</strong>
+        </div>
+      </div>
+
+      <div class="game-status">
+        <span class="live-dot"></span>
+        <span id="statusText">GAME RUNNING</span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+
+        <div id="overlay" class="game-overlay hidden">
+          <div class="overlay-content">
+            <div id="overlayIcon" class="overlay-icon">⏸️</div>
+            <h2 id="overlayTitle">PAUSED</h2>
+            <p id="overlayMessage">Take a break!</p>
+            <button id="overlayButton" class="main-btn">RESUME</button>
+            <button id="overlayHome" class="secondary-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="food-info">
+        <span>🍳 Egg</span>
+        <span>🥛 Milk</span>
+        <span>+10 POINTS</span>
+      </div>
+
+      <div class="game-controls">
+        <button id="pauseBtn" class="action-btn">⏸ PAUSE</button>
+        <button id="restartBtn" class="action-btn">↻ RESTART</button>
+      </div>
+
+      <!-- MOBILE CONTROLS -->
+      <div class="mobile-controls">
+        <button class="direction up" data-direction="up">▲</button>
+        <div class="middle-controls">
+          <button class="direction left" data-direction="left">◀</button>
+          <button class="direction down" data-direction="down">▼</button>
+          <button class="direction right" data-direction="right">▶</button>
+        </div>
+      </div>
+
+      <p class="footer">KEEP MOVING. KEEP GROWING.</p>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <p class="eyebrow">GAME COMPLETED</p>
+      <h2 id="resultTitle">GAME OVER</h2>
+      <p id="resultMessage">Good attempt!</p>
+
+      <div class="panel result-panel">
+        <div class="result-row">
+          <span>PLAYER</span>
+          <strong id="finalName">Player</strong>
+        </div>
+        <div class="result-row">
+          <span>FINAL SCORE</span>
+          <strong id="finalScore">0</strong>
+        </div>
+        <div class="result-row">
+          <span>PERSONAL BEST</span>
+          <strong id="finalBest">0</strong>
+        </div>
+        <div class="result-row">
+          <span>FOOD EATEN</span>
+          <strong id="foodCount">0</strong>
+        </div>
+      </div>
+
+      <button id="playAgainBtn" class="main-btn">PLAY AGAIN ↻</button>
+      <button id="resultHomeBtn" class="secondary-btn">MAIN MENU</button>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="particles"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
